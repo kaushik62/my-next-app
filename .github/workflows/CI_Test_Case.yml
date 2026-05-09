@@ -1,0 +1,62 @@
+name: Simple CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+      - develop
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+
+  build:
+    name: Build Job
+    runs-on: ubuntu-latest
+
+    steps:
+      # Download project code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Install dependencies
+      - name: Install Packages
+        run: npm install
+
+      # Build project
+      - name: Build Project
+        run: npm run build
+
+  test:
+    name: Test Job
+    runs-on: ubuntu-latest
+
+    # Run this job after build job
+    needs: build
+
+    steps:
+      # Download project code
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # Install Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Install dependencies
+      - name: Install Packages
+        run: npm install
+
+      # Run tests
+      - name: Run Tests
+        run: npm test
